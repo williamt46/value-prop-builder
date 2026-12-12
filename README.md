@@ -115,6 +115,7 @@ value-prop-builder/
 │   ├── .claude/skills/     #   office hours and CEO review
 │   └── sync-skills.mjs     #   rebuilds them from upstream gstack
 ├── test/                   # node --test suite
+├── LICENSE                 # MIT
 ├── docs/                   # Demo snapshot and design notes
 └── vercel.json             # Security headers
 ```
@@ -226,3 +227,7 @@ npm test
 - Framework: Michael Skok's *Value Props* workshop at Harvard Innovation Labs
 - Coach skills: adapted from [gstack](https://github.com/garrytan/gstack), MIT ([license](coach/LICENSE-gstack))
 - QR codes: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator), MIT
+
+## License
+
+[MIT](LICENSE). The vendored coach skills and QR library keep their own MIT notices.
