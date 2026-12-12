@@ -38,3 +38,22 @@ test('buildPrompt asks for share-card copy only in a new session, and renderWork
   assert.doesNotMatch(follow, /fill_workbook once more/);
   assert.match(follow, /Solo founders in healthcare/);
 });
+
+test('insideCoachDir: skill files allowed; ~, $, .., absolute, non-string and glob escapes refused', async () => {
+  const { insideCoachDir } = await import('../lib/coach.js');
+  const ok = (input) => assert.equal(insideCoachDir(input), true, JSON.stringify(input));
+  const no = (input) => assert.equal(insideCoachDir(input), false, JSON.stringify(input));
+  ok({ file_path: '.claude/skills/office-hours/SKILL.md' });
+  ok({ path: '.claude/skills' });
+  ok({});
+  ok({ file_path: '.claude/skills/does-not-exist.md' });
+  no({ file_path: '~/.ssh/id_ed25519' });
+  no({ path: '~' });
+  no({ file_path: '$HOME/.env' });
+  no({ file_path: '%USERPROFILE%/x' });
+  no({ file_path: '../.env' });
+  no({ file_path: '/etc/passwd' });
+  no({ file_path: ['/etc/passwd'] });
+  no({ path: '.', glob: '~/**' });
+  no({ pattern: '../**' });
+});
