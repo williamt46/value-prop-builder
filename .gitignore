@@ -4,3 +4,8 @@ data/
 *.db
 .env*
 .vercel
+.env
+.DS_Store
+
+# Local docs, mocks and demos stay out of new commits. Files already tracked under docs/ remain tracked.
+docs/
