@@ -6,7 +6,7 @@ Heads-up: other Claude sessions were editing this repo when this was written (`g
 
 ## Context
 
-Value Prop Builder (`/Users/kabst/value-prop-workbook`) is a no-build app: single `index.html`, Web-standard handlers in `api/`, `dev-server.mjs` for local, Turso/libSQL for storage. Its AI features run on the user's ChatGPT plan through `api/ai.js`, which is three one-shot prompts (`refine`, `critique`, `pitch`).
+Value Prop Builder (this repo) is a no-build app: single `index.html`, Web-standard handlers in `api/`, `dev-server.mjs` for local, Turso/libSQL for storage. Its AI features run on the user's ChatGPT plan through `api/ai.js`, which is three one-shot prompts (`refine`, `critique`, `pitch`).
 
 Goal: run the gstack `/office-hours` and `/plan-ceo-review` skills inside the web app, locally first via `npm run dev`, using the **Claude Agent SDK on the owner's Claude Pro login**. The live build comes later and is out of scope.
 
